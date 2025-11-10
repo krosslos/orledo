@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quiz i prezentacja</title>
+<title>krosslos.pl — Edukacja</title>
 <style>
   :root {
     --green: #16a34a;
     --green-dark: #15803d;
     --bg: #f0fdf4;
   }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Segoe UI", Arial, sans-serif;
     background: var(--bg);
@@ -17,45 +18,42 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 30px;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
   }
   h1 {
     color: var(--green-dark);
-    margin-bottom: 20px;
-    font-size: 26px;
+    margin-bottom: 30px;
+    font-size: 32px;
+    text-align: center;
   }
   .card {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
     width: 100%;
-    max-width: 500px;
+    max-width: 400px;
     margin-bottom: 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards 2.2s;
   }
-  label {
-    display: block;
-    font-weight: bold;
-    color: var(--green-dark);
-    margin-bottom: 6px;
-  }
-  input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #d1fae5;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    font-size: 14px;
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
   }
   a.button {
     display: inline-block;
     text-decoration: none;
     background: var(--green);
     color: white;
-    padding: 10px 16px;
-    border-radius: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
     font-weight: bold;
     transition: 0.2s;
+    width: 100%;
   }
   a.button:hover {
     background: var(--green-dark);
@@ -64,53 +62,55 @@
     margin-top: 30px;
     color: #555;
     font-size: 13px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 2.8s;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* Ekran ładowania */
+  #loader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    color: white;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    animation: fadeOut 1s ease 1.5s forwards;
+  }
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 </style>
 </head>
 <body>
-  <h1>🎓 Moja prezentacja i quiz</h1>
+
+  <!-- Ekran ładowania -->
+  <div id="loader">krosslos.pl</div>
+
+  <h1 style="animation: fadeIn 0.8s ease 2s forwards; opacity:0;">🎓 Materiały edukacyjne</h1>
 
   <div class="card">
-    <label>📽️ Link do prezentacji</label>
-    <input id="presentationLink" type="text" placeholder="Wklej link do prezentacji (np. Google Slides)">
-    <a id="openPresentation" class="button" href="#" target="_blank">Otwórz prezentację</a>
+    <h2>📽️ Prezentacja</h2>
+    <a class="button" href="https://docs.google.com/presentation/d/TWOJ_LINK" target="_blank">Otwórz prezentację</a>
   </div>
 
   <div class="card">
-    <label>🧠 Link do Kahoota</label>
-    <input id="kahootLink" type="text" placeholder="Wklej link do Kahoota">
-    <a id="openKahoot" class="button" href="#" target="_blank">Otwórz Kahoota</a>
+    <h2>🧠 Kahoot</h2>
+    <a class="button" href="https://kahoot.it/challenge/TWOJ_LINK" target="_blank">Otwórz Kahoota</a>
   </div>
 
-  <footer>
-    Powered by Krzysztof Król 
-  </footer>
+  <footer>© 2025 • krosslos.pl — Strona edukacyjna</footer>
 
-<script>
-  // Przechowywanie linków w localStorage (żeby nie znikały po odświeżeniu)
-  const presInput = document.getElementById('presentationLink');
-  const kahootInput = document.getElementById('kahootLink');
-  const presBtn = document.getElementById('openPresentation');
-  const kahootBtn = document.getElementById('openKahoot');
-
-  presInput.value = localStorage.getItem('presentationLink') || "";
-  kahootInput.value = localStorage.getItem('kahootLink') || "";
-
-  function updateLinks() {
-    presBtn.href = presInput.value || "#";
-    kahootBtn.href = kahootInput.value || "#";
-  }
-
-  presInput.addEventListener('input', () => {
-    localStorage.setItem('presentationLink', presInput.value);
-    updateLinks();
-  });
-  kahootInput.addEventListener('input', () => {
-    localStorage.setItem('kahootLink', kahootInput.value);
-    updateLinks();
-  });
-
-  updateLinks();
-</script>
 </body>
 </html>
