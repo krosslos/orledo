@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz i prezentacja</title>
+<style>
+  :root {
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --bg: #f0fdf4;
+  }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+  }
+  h1 {
+    color: var(--green-dark);
+    margin-bottom: 20px;
+    font-size: 26px;
+  }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    font-weight: bold;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1fae5;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  a.button {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--green);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  a.button:hover {
+    background: var(--green-dark);
+  }
+  footer {
+    margin-top: 30px;
+    color: #555;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+  <h1>🎓 Moja prezentacja i quiz</h1>
+
+  <div class="card">
+    <label>📽️ Link do prezentacji</label>
+    <input id="presentationLink" type="text" placeholder="Wklej link do prezentacji (np. Google Slides)">
+    <a id="openPresentation" class="button" href="#" target="_blank">Otwórz prezentację</a>
+  </div>
+
+  <div class="card">
+    <label>🧠 Link do Kahoota</label>
+    <input id="kahootLink" type="text" placeholder="Wklej link do Kahoota">
+    <a id="openKahoot" class="button" href="#" target="_blank">Otwórz Kahoota</a>
+  </div>
+
+  <footer>
+    Powered by Krzysztof Król 
+  </footer>
+
+<script>
+  // Przechowywanie linków w localStorage (żeby nie znikały po odświeżeniu)
+  const presInput = document.getElementById('presentationLink');
+  const kahootInput = document.getElementById('kahootLink');
+  const presBtn = document.getElementById('openPresentation');
+  const kahootBtn = document.getElementById('openKahoot');
+
+  presInput.value = localStorage.getItem('presentationLink') || "";
+  kahootInput.value = localStorage.getItem('kahootLink') || "";
+
+  function updateLinks() {
+    presBtn.href = presInput.value || "#";
+    kahootBtn.href = kahootInput.value || "#";
+  }
+
+  presInput.addEventListener('input', () => {
+    localStorage.setItem('presentationLink', presInput.value);
+    updateLinks();
+  });
+  kahootInput.addEventListener('input', () => {
+    localStorage.setItem('kahootLink', kahootInput.value);
+    updateLinks();
+  });
+
+  updateLinks();
+</script>
+</body>
+</html>
