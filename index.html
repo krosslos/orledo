@@ -1,116 +1,183 @@
 <!doctype html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>krosslos.pl — Edukacja</title>
-<style>
-  :root {
-    --green: #16a34a;
-    --green-dark: #15803d;
-    --bg: #f0fdf4;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: var(--bg);
-    color: #111;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    overflow: hidden;
-  }
-  h1 {
-    color: var(--green-dark);
-    margin-bottom: 30px;
-    font-size: 32px;
-    text-align: center;
-  }
-  .card {
-    background: white;
-    padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 20px;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp 0.6s ease forwards 2.2s;
-  }
-  @keyframes fadeInUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  a.button {
-    display: inline-block;
-    text-decoration: none;
-    background: var(--green);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-weight: bold;
-    transition: 0.2s;
-    width: 100%;
-  }
-  a.button:hover {
-    background: var(--green-dark);
-  }
-  footer {
-    margin-top: 30px;
-    color: #555;
-    font-size: 13px;
-    opacity: 0;
-    animation: fadeIn 0.8s ease forwards 2.8s;
-  }
-  @keyframes fadeIn {
-    to { opacity: 1; }
-  }
-
-  /* Ekran ładowania */
-  #loader {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    color: white;
-    font-size: 48px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    animation: fadeOut 1s ease 1.5s forwards;
-  }
-  @keyframes fadeOut {
-    to {
-      opacity: 0;
-      visibility: hidden;
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generator dyplomów — lokalny plik HTML</title>
+  <style>
+    :root{
+      --panel-w:340px;
+      --accent:#b76a19;
+      --bg:#f9f5ef;
+      --paper:#fffaf3;
+      --text:#222;
     }
-  }
-</style>
+    html,body{height:100%;margin:0;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#efefef;color:var(--text)}
+    .wrap{display:flex;gap:20px;padding:24px;box-sizing:border-box;height:100%}
+    .controls{width:var(--panel-w);background:#fff;border-radius:8px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+    h2{margin:0 0 12px;font-size:18px}
+    label{display:block;margin-top:10px;font-size:13px;color:#333}
+    input[type=text], textarea{width:100%;padding:10px;border:1px solid #e2e2e2;border-radius:6px;margin-top:6px;box-sizing:border-box;font-size:14px}
+    textarea{resize:vertical}
+    .buttons{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+    button{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:#666}
+    .preview-wrap{flex:1;display:flex;align-items:center;justify-content:center}
+    .diploma-canvas{background:transparent;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    /* small helper text */
+    .muted{color:#666;font-size:13px;margin-top:6px}
+    footer{position:fixed;left:24px;bottom:18px;font-size:12px;color:#666}
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <div class="controls">
+      <h2>Wpisz dane dyplomu</h2>
+      <label>Imię i nazwisko
+        <input id="name" type="text" value="Jan Kowalski" />
+      </label>
+      <label>Za co dyplom (linia opisowa)
+        <input id="reason" type="text" placeholder="np. za wzorowe wyniki w nauce" />
+      </label>
+      <label>Tytuł dyplomu
+        <input id="title" type="text" value="Dyplom Uznania" />
+      </label>
+      <label>Data
+        <input id="date" type="text" value="01.01.2025" />
+      </label>
+      <label>Miejscowość
+        <input id="city" type="text" value="Warszawa" />
+      </label>
+      <label>Podpis wydającego
+        <input id="sign" type="text" value="Dyrektor Szkoły" />
+      </label>
 
-  <!-- Ekran ładowania -->
-  <div id="loader">krosslos.pl</div>
+      <div class="buttons">
+        <button id="downloadBtn">Pobierz PNG</button>
+        <button id="printBtn" class="secondary">Drukuj</button>
+        <button id="clearBtn" class="secondary">Wyczyść pola</button>
+      </div>
 
-  <h1 style="animation: fadeIn 0.8s ease 2s forwards; opacity:0;">🎓 Materiały edukacyjne</h1>
+      <p class="muted">Plik jest generowany lokalnie w przeglądarce — brak znaków wodnych.</p>
+    </div>
 
-  <div class="card">
-    <h2>📽️ Prezentacja</h2>
-    <a class="button" href="https://docs.google.com/presentation/d/TWOJ_LINK" target="_blank">Otwórz prezentację</a>
+    <div class="preview-wrap">
+      <canvas id="diploma" class="diploma-canvas" width="1024" height="1448"></canvas>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>🧠 Kahoot</h2>
-    <a class="button" href="https://kahoot.it/challenge/TWOJ_LINK" target="_blank">Otwórz Kahoota</a>
-  </div>
+  <footer>Generator dyplomów — plik offline. Dostosuj wygląd w kodzie jeśli chcesz.</footer>
 
-  <footer>© 2025 • krosslos.pl — Strona edukacyjna</footer>
+  <script>
+    const canvas = document.getElementById('diploma');
+    const ctx = canvas.getContext('2d');
 
+    // Elements
+    const inputs = ['name','reason','title','date','city','sign'].reduce((acc,id)=>{ acc[id]=document.getElementById(id); return acc },{});
+    const downloadBtn = document.getElementById('downloadBtn');
+    const printBtn = document.getElementById('printBtn');
+    const clearBtn = document.getElementById('clearBtn');
+
+    // Render parameters
+    const W = canvas.width, H = canvas.height;
+
+    function drawDiploma(){
+      // clear
+      ctx.clearRect(0,0,W,H);
+
+      // paper background
+      ctx.fillStyle = '#fffaf3';
+      ctx.fillRect(40,40,W-80,H-80);
+
+      // decorative borders
+      const borderColors = ['#b77a38','#d9a46b','#b77a38','#d9a46b'];
+      let offset = 28;
+      for(let i=0;i<4;i++){
+        ctx.fillStyle = borderColors[i%borderColors.length];
+        ctx.fillRect(offset + i*8, offset + i*8, W - 2*(offset + i*8), H - 2*(offset + i*8));
+      }
+      // inner cream
+      ctx.fillStyle = '#fffaf3';
+      ctx.fillRect(80,80,W-160,H-160);
+
+      // title
+      ctx.font = '56px Georgia, serif';
+      ctx.fillStyle = '#b76a19';
+      ctx.textAlign = 'center';
+      ctx.fillText(inputs.title.value || 'Dyplom', W/2, 220);
+
+      // big name
+      ctx.font = 'bold 84px "Segoe UI", Roboto, Arial, sans-serif';
+      ctx.fillStyle = '#222';
+      ctx.fillText(inputs.name.value || 'Imię Nazwisko', W/2, 540);
+
+      // reason (italic)
+      ctx.font = 'italic 28px Georgia, serif';
+      ctx.fillStyle = '#333';
+      ctx.fillText(inputs.reason.value || 'za ...', W/2, 640);
+
+      // small signature block
+      ctx.font = '20px "Segoe UI", Arial';
+      ctx.textAlign = 'left';
+      // left bottom reserved space for date/city
+      const leftX = 220, rightX = W - 420, bottomY = H - 220;
+      ctx.fillStyle = '#333';
+      ctx.fillText(inputs.city.value || '', leftX, bottomY);
+      ctx.fillText(inputs.date.value || '', leftX, bottomY + 32);
+
+      // signature on the right
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#333';
+      ctx.fillText(inputs.sign.value || '', W - 240, bottomY + 20);
+
+      // small italic "za ..." near center-bottom if reason missing
+      // optionally draw a seal (but we won't to keep clean)
+    }
+
+    // initial draw
+    drawDiploma();
+
+    // update on input
+    Object.values(inputs).forEach(el=>el.addEventListener('input', drawDiploma));
+
+    // download
+    downloadBtn.addEventListener('click', ()=>{
+      const link = document.createElement('a');
+      link.download = (inputs.name.value ? inputs.name.value.replace(/\s+/g,'_') : 'dyplom') + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // print
+    printBtn.addEventListener('click', ()=>{
+      // open image in new window for printing
+      const dataUrl = canvas.toDataURL('image/png');
+      const w = window.open('');
+      if(!w) { alert('Popup zablokowany — pozwól otwieranie nowych okien, aby drukować.'); return; }
+      w.document.write('<img src="'+dataUrl+'" style="width:100%;height:auto;"/>');
+      w.document.close();
+      w.focus();
+      // give browser a moment to render then call print
+      setTimeout(()=>{ w.print(); }, 500);
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      Object.values(inputs).forEach(el=>el.value='');
+      drawDiploma();
+    });
+
+    // Responsive canvas scaling: show larger on wide screens but keep internal resolution
+    function fitCanvas(){
+      const container = canvas.parentElement;
+      const maxW = container.clientWidth - 40;
+      const maxH = container.clientHeight - 40;
+      // compute scale preserving A4 ratio
+      const ratio = Math.min(maxW / W, maxH / H, 1);
+      canvas.style.width = Math.round(W * ratio) + 'px';
+      canvas.style.height = Math.round(H * ratio) + 'px';
+    }
+    window.addEventListener('resize', fitCanvas);
+    fitCanvas();
+  </script>
 </body>
 </html>
